@@ -1,0 +1,126 @@
+/* ============================================
+   统计卡片 - 如意国风科技蓝
+   ============================================ */
+
+.stat-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  transition: all var(--transition-normal);
+  cursor: default;
+  position: relative;
+}
+
+.stat-card::before,
+.stat-card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(201, 169, 110, 0.35);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.stat-card::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.stat-card::after {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.stat-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.stat-card:hover::before,
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+/* ---- 头部 ---- */
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-card-icon {
+  font-size: 18px;
+}
+
+.stat-card-title {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---- 数值 ---- */
+.stat-card-body {
+  margin-bottom: 12px;
+}
+
+.stat-card-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+
+/* ---- 底部趋势 ---- */
+.stat-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-card-change {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.stat-card-change.up {
+  color: var(--jade-green);
+}
+
+.stat-card-change.down {
+  color: var(--cinnabar-red);
+}
+
+.stat-change-arrow {
+  font-size: 9px;
+}
+
+.stat-card-period {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---- 颜色变体 ---- */
+.stat-card.blue   { --accent: var(--tech-blue-light); }
+.stat-card.gold   { --accent: var(--gold-light); }
+.stat-card.green  { --accent: var(--jade-green); }
+.stat-card.purple { --accent: var(--lavender); }
+
+.stat-card .stat-card-value {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent, var(--tech-blue-light)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

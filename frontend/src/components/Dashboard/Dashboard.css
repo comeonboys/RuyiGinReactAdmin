@@ -1,0 +1,167 @@
+/* ============================================
+   仪表盘主页 - 如意国风科技蓝
+   ============================================ */
+
+.dashboard {
+  padding: 24px;
+  min-height: 100%;
+}
+
+/* ---- 欢迎横幅 ---- */
+.dashboard-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 27, 50, 0.9) 0%,
+    rgba(15, 29, 53, 0.7) 50%,
+    rgba(10, 22, 40, 0.9) 100%
+  );
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(30, 144, 255, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-greeting {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.banner-ruyi {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.banner-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.banner-deco {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* ---- 统计卡片网格 ---- */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 图表区域 ---- */
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 系统状态面板 ---- */
+.system-status {
+  padding: 24px;
+}
+
+.system-status-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.system-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-item-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.status-item-name {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.status-item-value {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.status-item-value.blue   { color: var(--tech-blue-light); }
+.status-item-value.gold   { color: var(--gold-light); }
+.status-item-value.green  { color: var(--jade-green); }
+.status-item-value.purple { color: var(--lavender); }
+
+.status-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.status-bar-fill.blue   { background: var(--tech-blue); box-shadow: 0 0 6px var(--tech-blue-glow); }
+.status-bar-fill.gold   { background: var(--gold); box-shadow: 0 0 6px var(--gold-glow); }
+.status-bar-fill.green  { background: var(--jade-green); box-shadow: 0 0 6px rgba(0, 212, 170, 0.2); }
+.status-bar-fill.purple { background: var(--lavender); box-shadow: 0 0 6px rgba(139, 124, 246, 0.2); }
+
+/* ---- 表格区域 ---- */
+.dashboard-table {
+  margin-bottom: 24px;
+}

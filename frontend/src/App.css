@@ -1,0 +1,41 @@
+/* ============================================
+   应用主布局 - 经典后台管理三段式
+   顶部固定 · 左侧固定 · 内容自适应滚动
+   ============================================ */
+
+.app-layout {
+  display: grid;
+  grid-template-rows: var(--header-height) 1fr;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  transition: grid-template-columns var(--transition-normal);
+}
+
+.app-layout.collapsed {
+  grid-template-columns: var(--sidebar-collapsed-width) 1fr;
+}
+
+/* 顶部 Header */
+.app-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 100;
+}
+
+/* 左侧 Sidebar */
+.app-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  overflow: hidden;
+  z-index: 90;
+}
+
+/* 内容区 */
+.app-content {
+  grid-column: 2;
+  grid-row: 2;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
