@@ -66,6 +66,15 @@
   --font-family: -apple-system, BlinkMacSystemFont, 'Microsoft YaHei',
     'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* 玻璃拟态 Glassmorphism */
+  --glass-blur: 14px;
+  --glass-blur-strong: 20px;
+  --glass-bg: rgba(10, 22, 40, 0.55);
+  --glass-bg-hover: rgba(15, 29, 53, 0.72);
+  --glass-border: rgba(30, 144, 255, 0.1);
+  --glass-border-hover: rgba(30, 144, 255, 0.22);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 /* ============================================
@@ -156,10 +165,18 @@ body {
 }
 
 .glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-color);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.glass-panel:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
 }
 
 .text-gold {
@@ -176,15 +193,93 @@ body {
 
 /* 脉冲动画 */
 @keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 8px rgba(30, 144, 255, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 18px rgba(30, 144, 255, 0.2);
-  }
+  0%, 100% { box-shadow: 0 0 8px rgba(30, 144, 255, 0.1); }
+  50%      { box-shadow: 0 0 18px rgba(30, 144, 255, 0.2); }
+}
+.pulse { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* ============================================
+   现代UI增强 — 霓虹发光 · 科技网格 · 浮动光斑
+   ============================================ */
+
+/* 霓虹边框呼吸 */
+@keyframes neon-breath {
+  0%, 100% { border-color: rgba(30,144,255,0.15); box-shadow: 0 0 4px rgba(30,144,255,0.08) inset; }
+  50%      { border-color: rgba(77,168,255,0.35); box-shadow: 0 0 12px rgba(30,144,255,0.15) inset; }
+}
+.neon-border { animation: neon-breath 4s ease-in-out infinite; }
+
+/* 背景科技网格 */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(rgba(30,144,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,144,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 20%, black 20%, transparent 70%);
 }
 
-.pulse {
-  animation: pulse-glow 3s ease-in-out infinite;
+/* 浮动渐变光斑 */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(30,144,255,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139,124,246,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(0,212,170,0.03) 0%, transparent 50%);
+  animation: ambient-shift 12s ease-in-out infinite alternate;
+}
+@keyframes ambient-shift { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+
+/* 动态渐变位移 — Banner 专用 */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 慢速对角渐变 */
+@keyframes gradient-shift-slow {
+  0%   { background-position: 0% 0%; }
+  25%  { background-position: 100% 0%; }
+  50%  { background-position: 100% 100%; }
+  75%  { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* 边框呼吸发光 — 卡片 hover */
+@keyframes border-breathe {
+  0%, 100% { border-color: rgba(30, 144, 255, 0.12); }
+  50%      { border-color: rgba(30, 144, 255, 0.3); }
+}
+
+/* 内容层置顶 */
+#root { position: relative; z-index: 1; }
+
+/* 玻璃拟态增强 */
+.glass {
+  background: rgba(13,27,50,0.55);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(30,144,255,0.15);
+}
+.glass-strong {
+  background: rgba(10,22,40,0.7);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(30,144,255,0.2);
+}
+
+/* LED 数字风格 */
+.led-text { font-family: var(--font-mono); text-shadow: 0 0 8px currentColor; letter-spacing: 1px; }
+
+/* 3D 悬浮 */
+.card-3d {
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s ease;
+  transform-style: preserve-3d; perspective: 800px;
+}
+.card-3d:hover {
+  transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(30,144,255,0.12);
 }

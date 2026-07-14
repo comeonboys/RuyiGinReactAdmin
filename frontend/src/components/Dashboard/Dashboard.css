@@ -16,28 +16,55 @@
   margin-bottom: 24px;
   background: linear-gradient(
     135deg,
-    rgba(13, 27, 50, 0.9) 0%,
-    rgba(15, 29, 53, 0.7) 50%,
-    rgba(10, 22, 40, 0.9) 100%
+    rgba(10, 22, 40, 0.8) 0%,
+    rgba(13, 27, 50, 0.65) 20%,
+    rgba(15, 29, 53, 0.8) 40%,
+    rgba(10, 22, 40, 0.65) 60%,
+    rgba(13, 27, 50, 0.8) 80%,
+    rgba(15, 29, 53, 0.8) 100%
   );
+  background-size: 400% 400%;
+  animation: gradient-shift-slow 12s ease infinite;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
 .dashboard-banner::before {
   content: '';
   position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 300px;
-  height: 300px;
+  top: -40%;
+  right: -15%;
+  width: 350px;
+  height: 350px;
   background: radial-gradient(
-    circle,
-    rgba(30, 144, 255, 0.06) 0%,
+    ellipse at center,
+    rgba(30, 144, 255, 0.1) 0%,
+    rgba(30, 144, 255, 0.04) 40%,
     transparent 70%
   );
+  animation: gradient-shift 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.dashboard-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -35%;
+  left: 5%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 169, 110, 0.08) 0%,
+    rgba(201, 169, 110, 0.03) 40%,
+    transparent 70%
+  );
+  animation: gradient-shift 10s ease-in-out infinite alternate-reverse;
   pointer-events: none;
 }
 
@@ -106,6 +133,9 @@
 /* ---- 系统状态面板 ---- */
 .system-status {
   padding: 24px;
+  background: rgba(13, 27, 50, 0.55);
+  backdrop-filter: blur(14px) saturate(110%);
+  -webkit-backdrop-filter: blur(14px) saturate(110%);
 }
 
 .system-status-title {

@@ -37,7 +37,7 @@ export default function DataTable({ title, columns, data }) {
                     );
                   }
                   if (col.key === 'amount') {
-                    return <td key={col.key} className="col-amount mono">{val}</td>;
+                    return <td key={col.key} className="col-amount mono led-text">{val}</td>;
                   }
                   return <td key={col.key}>{val}</td>;
                 })}

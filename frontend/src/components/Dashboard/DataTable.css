@@ -4,6 +4,12 @@
 
 .data-table {
   padding: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(110%);
+  -webkit-backdrop-filter: blur(12px) saturate(110%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
 }
 
 .data-table-header {
@@ -60,11 +66,13 @@
 }
 
 .data-table-table tbody tr {
-  transition: background var(--transition-fast);
+  transition: all 0.25s ease;
 }
 
 .data-table-table tbody tr:hover {
-  background: rgba(30, 144, 255, 0.04);
+  background: rgba(30, 144, 255, 0.06);
+  box-shadow: 0 0 12px rgba(30, 144, 255, 0.08) inset;
+  transform: translateX(2px);
 }
 
 .data-table-table tbody tr:last-child td {
